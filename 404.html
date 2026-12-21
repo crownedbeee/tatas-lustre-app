@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <!-- viewport-fit=cover lets the app reach the iPhone's notch and home bar (the app adds its own safe spacing) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>Tatas Lustre</title>
+    <meta name="description" content="A gentle daily hair routine for length retention." />
+    <!-- Add to Home Screen: opens full screen like an app, with its own name and icon (DeBee, 15 Dec 2026) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#FBF6EE" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Tatas Lustre" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <!-- not a search page: the app lives behind an invite code -->
+    <meta name="robots" content="noindex" />
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background-color: #FBF6EE;
+      }
+      body {
+        overflow: hidden;
+        /* no grey flash when tapping, no pull-to-refresh bounce of the whole page */
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+        /* phone-wide in the middle on laptops and tablets (DeBee, 19 Dec 2026); same as APP_MAX_WIDTH */
+        position: relative;
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        overflow: hidden;
+        transform: translateZ(0); /* keeps fixed parts (toasts, confetti) inside the app */
+      }
+      /* laptops and tablets: the whole app drawn at 80%, like the browser zoomed to 80% (DeBee, 19 Dec 2026) */
+      @media (min-width: 501px) {
+        #root { zoom: 0.8; }
+        body > div:not(#root) { zoom: 0.8; }
+      }
+      /* phones: drawn at 80% too, so text is the same size as on the laptop (DeBee, 20 Dec 2026).
+         Chrome and Safari keep a zoomed box full width, so it still fills the screen. */
+      @media (max-width: 500px) {
+        #root { zoom: 0.8; max-width: none; }
+        body > div:not(#root) { zoom: 0.8; max-width: none; }
+      }
+      /* the space beside the app on big screens */
+      @media (min-width: 481px) {
+        html, body { background-color: #F3E2CE; }
+        #root { background-color: #FBF6EE; border-left: 1px solid #EFE5D6; border-right: 1px solid #EFE5D6; }
+      }
+      /* pop-up sheets open in their own layer outside #root: keep them app-wide too */
+      body > div:not(#root) {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 100%;
+        max-width: 480px;
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 10;
+      }
+      body > div:not(#root) > * { pointer-events: auto; }
+    </style>
+  </head>
+
+  <body>
+    <noscript>Please turn on JavaScript to use Tatas Lustre.</noscript>
+    <div id="root"></div>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/_expo/static/js/web/__common-3718b40f0904fcc3d63098debe66c299.js" defer></script><script src="/_expo/static/js/web/entry-4520d4412cb3ba0f827c63e53445445b.js" defer></script>
+</body>
+</html>
